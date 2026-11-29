@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ U-Sho — Open Format DJ | Hip Hop, Rock, Top 40, EDM &amp; More</title>
+<meta name="description" content="DJ U-Sho (pronounced 'you-show') is an open format DJ based in St Louis Metro, MO, with 30 years behind the booth spinning hip hop, rock, Top 40, EDM, country and more. Available for weddings, clubs, corporate and private events.">
+<link rel="canonical" href="https://djusho.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DJ U-Sho — Open Format DJ">
+<meta property="og:description" content="Hip hop to country, 70s to today — one DJ who reads any room and keeps it moving. St Louis, MO.">
+<meta property="og:url" content="https://djusho.com/">
+<meta property="og:image" content="https://djusho.com/assets/photos/Priv_Austin.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07060b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060b;--bg2:#0f0c18;--line:#221b33;--text:#ece9f5;--mute:#9a93ad;--violet:#8b5cf6;--violet2:#b79bff;--brand:#3D1F66;--dot:#8b5cf6;--word:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h2,h3,.orb{font-family:Orbitron,sans-serif;letter-spacing:.02em}
+.wrap{width:min(1180px,90vw);margin:auto}
+.eyebrow{font:600 12px/1 Orbitron;letter-spacing:.3em;text-transform:uppercase;color:var(--violet2);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet),12px 0 0 -1px var(--violet),22px 0 0 -2px var(--violet)}
+.eyebrow::before{margin-right:22px}
+h2{font-size:clamp(30px,4.4vw,54px);line-height:1.08;font-weight:900;margin:14px 0 18px}
+.eyebrow+h2{margin-top:14px}h2:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 13px Orbitron;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--violet);border:0;padding:17px 28px;border-radius:999px;text-decoration:none;cursor:pointer;box-shadow:0 10px 40px -10px var(--violet);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -8px var(--violet)}
+.btn.ghost{background:transparent;border:1px solid #ffffff33;box-shadow:none}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:#07060bcc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .mini{width:120px;opacity:0;transform:translateY(-6px);transition:.4s}
+nav.solid .mini{opacity:1;transform:none}
+nav ul{display:flex;gap:30px;list-style:none;padding:0}
+nav a{color:var(--mute);text-decoration:none;font:500 12px Orbitron;letter-spacing:.16em;text-transform:uppercase}
+nav a:hover{color:#fff}
+nav .btn{padding:11px 20px;font-size:11px;color:#fff}
+@media(max-width:800px){nav ul li:not(:last-child){display:none}}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 7s linear;filter:grayscale(1) contrast(1.1)}
+.slides img.on{opacity:.55;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,transparent 0,#07060b 72%),linear-gradient(#07060b 0,transparent 30%,transparent 60%,#07060b 100%),linear-gradient(120deg,#3d1f6699,#8b5cf633);mix-blend-mode:normal}
+.hero-logo{width:min(880px,86vw);position:relative;z-index:2}
+.hero-logo .logo-dots circle{opacity:0;transform:scale(0);animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.5s + var(--d) * .9s)}
+.hero-logo .logo-word{opacity:0;animation:fade 1s .15s forwards}
+.hero-logo .logo-dots{display:none}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+/* the platter: full strobe ring tilted back so its near edge lines up with the logo arc */
+.platter{position:absolute;left:50%;top:50%;width:min(1500px,170vw);aspect-ratio:1;transform:translate(-50%,-38%) perspective(1400px) rotateX(74deg);z-index:1;pointer-events:none;opacity:.0;animation:fade 2s 1.4s forwards}
+.platter .strobe-ring{width:100%;height:100%;animation:spin 18s linear infinite;fill:var(--violet)}
+.platter .strobe-ring circle{opacity:.55}
+@media(max-width:700px){.platter{width:118vw;transform:translate(-50%,-40%) perspective(900px) rotateX(74deg)}.hero-copy{bottom:7vh}.hero-copy .meta{font-size:10px;letter-spacing:.2em}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-copy{position:absolute;bottom:9vh;left:0;right:0;text-align:center;z-index:3;opacity:0;animation:fade 1s 1.6s forwards}
+.hero-copy.in-ring p{margin:6px auto 12px;font-size:17px;line-height:1.55;text-wrap:balance}
+.hero-copy.in-ring .meta{margin-bottom:0}
+.hero-copy.in-ring div{margin-top:12px!important}
+.hero-copy .pr{font:500 14px Orbitron;letter-spacing:.3em;color:var(--violet2)}
+.hero-copy p{max-width:560px;margin:10px auto 26px;color:#d8d3e6;font-size:18px}
+.hero-copy .meta{display:block;font:500 11px Orbitron;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.scroll-cue{position:absolute;bottom:22px;left:50%;width:1px;height:42px;background:linear-gradient(var(--violet),transparent);z-index:3;animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* GENRES ticker */
+.ticker{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--bg2)}
+.tk-row{display:flex;gap:44px;white-space:nowrap;width:max-content;will-change:transform}
+.tk-row+.tk-row{margin-top:14px}
+.tk-row span{font:900 clamp(34px,6vw,76px)/1 Orbitron;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px #4a3d66;display:inline-flex;align-items:center;gap:44px}
+.tk-row span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--violet)}
+.tk-row span.solid{color:var(--text);-webkit-text-stroke:0}
+.genre-intro{padding:64px 0 28px}
+.genre-intro p{color:var(--mute);max-width:520px;font-size:18px}
+
+/* STORY with sticky platter */
+.story{padding:72px 0 48px;display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:start}
+.story-side{position:sticky;top:110px}
+.story-ring{width:100%;max-width:440px;aspect-ratio:1;position:relative;margin-top:30px}
+.story-ring .strobe-ring{width:100%;height:100%;fill:var(--violet);transition:transform .1s linear}
+.story-ring .label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.story-ring .yr{font:900 clamp(48px,7vw,92px)/1 Orbitron;background:linear-gradient(#fff,#b79bff);-webkit-background-clip:text;color:transparent}
+.story-ring small{display:block;font:500 11px Orbitron;letter-spacing:.3em;color:var(--mute);margin-top:10px}
+#yrBox{transition:opacity .3s,transform .3s}
+#yrBox.swap{opacity:0;transform:translateY(8px) scale(.96)}
+.story-body p{font-size:18px;color:#cfc9de;margin-bottom:22px}
+.story-body p:first-child::first-letter{font:900 64px/0.8 Orbitron;float:left;margin:8px 12px 0 0;color:var(--violet)}
+@media(max-width:860px){.story{grid-template-columns:1fr}.story-side{position:static}}
+
+/* TIMELINE */
+.tl{position:relative;padding:12px 0 56px}
+.tl-track{position:absolute;left:50%;top:0;bottom:56px;width:2px;background:var(--line)}
+.tl-fill{position:absolute;inset:0 0 auto;background:linear-gradient(var(--violet2),var(--violet));height:0;box-shadow:0 0 18px var(--violet)}
+.tl-item{position:relative;width:50%;padding:0 60px 44px}
+.tl-item:nth-child(odd){margin-left:50%}
+.tl-item:nth-child(even){text-align:right}
+.tl-item::before{content:"";position:absolute;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #3a2f52;transition:.5s}
+.tl-item:nth-child(odd)::before{left:-8px}.tl-item:nth-child(even)::before{right:-8px}
+.tl-item.lit::before{background:var(--violet);border-color:var(--violet2);box-shadow:0 0 0 6px #8b5cf62a,0 0 24px var(--violet)}
+.tl-item .y{font:700 14px Orbitron;letter-spacing:.2em;color:var(--violet2)}
+.tl-item h3{font-size:22px;margin:8px 0 8px;font-weight:700}
+.tl-item p{color:var(--mute)}
+@media(max-width:760px){.tl-track{left:8px}.tl-item,.tl-item:nth-child(odd){width:auto;margin-left:0;padding:0 0 50px 44px;text-align:left!important}.tl-item::before{left:0!important;right:auto!important}}
+
+/* VENUES */
+.venues{padding:72px 0;background:radial-gradient(ellipse at top,#1a1230,transparent 60%)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 48px}
+.res-card{position:relative;padding:34px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#171127,#0b0912);overflow:hidden;transition:transform .4s,border-color .4s}
+.res-card:hover{transform:translateY(-6px);border-color:#8b5cf666}
+.res-card .tag{font:600 10px Orbitron;letter-spacing:.3em;color:var(--violet2)}
+.res-card h3{font-size:26px;margin:16px 0 6px;font-weight:900}
+.res-card .loc{color:var(--mute);font-size:14px}
+.res-card .strobe-ring{position:absolute;width:220px;right:-80px;bottom:-80px;fill:var(--violet);opacity:.25;transition:transform 1.2s}
+.res-card:hover .strobe-ring{transform:rotate(90deg)}
+.res-now{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:44px 40px;border-color:#8b5cf666;background:radial-gradient(ellipse at 100% 50%,#3d1f66aa,transparent 60%),linear-gradient(160deg,#1b1330,#0b0912)}
+.res-now .tag{color:#ff7a9a;display:inline-flex;gap:8px;align-items:center}
+.res-now .tag i{width:7px;height:7px;border-radius:50%;background:#ff3b6b;animation:live 1.6s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px #ff3b6b00}100%{box-shadow:0 0 0 0 #ff3b6b00}}
+.res-now h3{font-size:clamp(26px,3.6vw,44px)}
+.res-now .loc{font-size:16px}
+.res-now .strobe-ring{position:static;width:150px;opacity:.9;animation:spin 6s linear infinite}
+@media(max-width:860px){.res-now{grid-template-columns:1fr;padding:30px 26px}.res-now .strobe-ring{position:absolute;width:200px;right:-70px;bottom:-70px;opacity:.35}}
+@media(max-width:860px){.res{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:6vw}
+.cols h3{font:600 12px Orbitron;letter-spacing:.3em;text-transform:uppercase;color:var(--violet2);margin-bottom:12px}
+.vlist{list-style:none;padding:0}
+.vlist li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);transition:padding .3s,color .3s}
+.vlist li:hover{padding-left:12px;color:#fff}
+.vlist .loc{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+/* GALLERY: 3D photo ring (scroll or swipe) */
+.gallery{padding:72px 0 40px;overflow:hidden}
+.gallery .wrap{text-align:center}
+.gallery .eyebrow{justify-content:center}
+.stage{height:min(52vw,460px);perspective:1400px;margin-top:20px;touch-action:pan-y;cursor:grab;position:relative}
+.stage:active{cursor:grabbing}
+.cyl{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.cyl figure{position:absolute;width:var(--w);aspect-ratio:4/3;left:calc(var(--w)/-2);top:calc(var(--w)*-.375);border-radius:18px;overflow:hidden;backface-visibility:hidden;border:1px solid #ffffff1a;background:#14101f}
+.cyl img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cyl figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 10px;background:linear-gradient(transparent,#000c);font-size:13px;text-align:left;color:#ddd}
+.cyl figcaption b{font:700 12px Orbitron;display:block;color:#fff}
+.stage::after{content:"";position:absolute;left:50%;bottom:-30px;width:70%;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,#8b5cf655,transparent 70%)}
+.hint{color:var(--mute);font-size:13px;margin-top:36px;text-align:center}
+@media(max-width:600px){.stage{height:300px}}
+
+/* EVENTS + BOOK */
+.events{padding:140px 0 60px}
+.events .vlist{max-width:720px}
+.book{padding:56px 0 88px}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:start}
+.book p{color:#cfc9de}
+.facts{list-style:none;padding:0;margin-top:28px}
+.facts li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:18px;font-size:15px}
+.facts b{font:600 10px Orbitron;letter-spacing:.24em;color:var(--mute);min-width:90px;padding-top:4px;text-transform:uppercase}
+.book-form{background:linear-gradient(160deg,#151024,#0b0912);border:1px solid var(--line);border-radius:26px;padding:38px}
+.f{margin-bottom:18px}
+.f label{display:block;font:600 10px Orbitron;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;background:#07060b;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 15px;font:15px Inter}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px #8b5cf622}
+.f textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book-form .btn{width:100%;justify-content:center;margin-top:6px}
+.ok{margin-top:14px;color:var(--violet2);font-size:14px}
+@media(max-width:860px){.book-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:44px 0 32px;text-align:center;overflow:hidden}
+footer .flogo{width:260px;margin:0 auto 18px;--word:#fff}
+footer small{font:500 11px Orbitron;letter-spacing:.3em;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-logo .logo-dots circle,.hero-logo .logo-word,.hero-copy,.platter{opacity:1!important;transform:none!important}.platter{transform:translate(-50%,-38%) perspective(1400px) rotateX(74deg)!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="mini" id="navLogo" aria-label="DJ U-Sho home"></a>
+  <ul><li><a href="#story">Story</a></li><li><a href="#venues">Venues</a></li><li><a href="#photos">Photos</a></li><li><a href="#book" class="btn">Book</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides"></div>
+  <div class="platter" id="platter"></div>
+  <h1 class="hero-logo" id="heroLogo"></h1>
+  <div class="hero-copy">
+    <span class="pr">(you · show)</span>
+    <p id="tagline"></p>
+    <span class="meta">Open format DJ · Since 2000 · St Louis, MO</span>
+    <div style="margin-top:22px"><a href="#book" class="btn">Book DJ U-Sho</a></div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</header>
+
+<section class="wrap genre-intro">
+
+  <h2 data-reveal>One crate, every genre</h2>
+  <p data-reveal id="genreIntro"></p>
+</section>
+<div class="ticker" aria-label="Genres">
+  <div class="tk-row" id="tk1"></div>
+  <div class="tk-row" id="tk2"></div>
+</div>
+
+<section class="wrap story" id="story">
+  <div class="story-side">
+    <h2 data-reveal>Thirty years behind the booth</h2>
+    <div class="story-ring" id="storyRing"><div class="label"><div id="yrBox"><div class="yr" id="yr">1996</div><small id="yrCap">THE FIRST SPIN</small></div></div></div>
+  </div>
+  <div class="story-body" id="bio"></div>
+</section>
+
+<section class="wrap tl" id="tl">
+  <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+</section>
+
+<section class="venues" id="venues">
+  <div class="wrap">
+
+    <h2 data-reveal>Residencies &amp; venues</h2>
+    <div class="res" id="res"></div>
+    <div class="cols">
+      <div><h3 data-reveal>Notable venues</h3><div id="venueList"></div></div>
+      <div><h3 data-reveal>Beyond the club · Special events</h3><div id="eventList"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="photos">
+  <div class="wrap"><h2 data-reveal>From the booth</h2></div>
+  <div class="stage" id="stage"><div class="cyl" id="cyl"></div></div>
+  <p class="hint">Scroll or drag to spin</p>
+</section>
+
+<section class="wrap book" id="book">
+  <div class="book-grid">
+    <div>
+      <h2 data-reveal>Let's talk about your night</h2>
+      <p data-reveal id="cta"></p><br>
+      <p data-reveal id="bookIntro"></p>
+      <ul class="facts" data-reveal id="facts"></ul>
+    </div>
+    <div data-reveal id="form"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo" id="footLogo"></div>
+  <small>OPEN FORMAT DJ · EST. 2000</small>
+</footer>
+
+<script src="/assets/content.js"></script>
+<script src="/assets/logo.js"></script>
+<script src="/assets/fx.js"></script>
+<script src="/assets/settings.js"></script>
+<script>
+SETTINGS.ready.then((CFG) => {
+const S = SITE, $ = (id) => document.getElementById(id);
+FX.mountLogo($("heroLogo")); FX.mountLogo($("navLogo")); FX.mountLogo($("footLogo"));
+$("tagline").textContent = S.tagline; $("genreIntro").textContent = S.genresIntro;
+$("cta").textContent = S.cta; $("bookIntro").textContent = S.booking.intro;
+$("facts").innerHTML = `<li><b>Based in</b>${S.booking.basedIn}</li><li><b>Events</b>${S.booking.events}</li>`;
+$("form").innerHTML = FX.tpl.form();
+$("bio").innerHTML = FX.tpl.bio();
+// story ring year follows the paragraph being read (2020 kicks in at the Twitch sentence in paragraph 3)
+{
+  const p3 = $("bio").children[2], cut = p3.innerHTML.indexOf("When the world went quiet");
+  if (cut > 0) p3.innerHTML = p3.innerHTML.slice(0, cut) + `<span id="twitchStop">${p3.innerHTML.slice(cut)}</span>`;
+}
+const yearStops = [
+  { el: () => $("bio").children[0], year: "1996", cap: "THE FIRST SPIN" },
+  { el: () => $("bio").children[1], year: "2000", cap: "LAS VEGAS" },
+  { el: () => $("bio").children[2], year: "2007", cap: "BACK TO SOCAL" },
+  { el: () => $("twitchStop"), year: "2020", cap: "LIVE ON TWITCH" },
+  { el: () => $("bio").children[3], year: "NOW", cap: "ST LOUIS, MO", at: .28 }  // later trigger so 2020 gets its moment
+];
+let yrShown = 0;
+function updateYear() {
+  let idx = 0;
+  yearStops.forEach((s, i) => { const e = s.el(); if (e && e.getBoundingClientRect().top < innerHeight * (s.at || .5)) idx = i; });
+  if (idx === yrShown) return;
+  yrShown = idx; const box = $("yrBox"); box.classList.add("swap");
+  setTimeout(() => { $("yr").textContent = yearStops[idx].year; $("yrCap").textContent = yearStops[idx].cap; box.classList.remove("swap"); }, FX.reduce ? 0 : 280);
+}
+$("platter").innerHTML = FX.strobeRing({ count: 120, inner: .80, gap: .045, dot: .0065 });
+$("storyRing").insertAdjacentHTML("afterbegin", FX.strobeRing({ count: 60, inner: .70, gap: .07, dot: .012 }));
+
+// hero: crossfading backdrop of the photos picked in the admin panel, framed on each focal point
+const sl = $("slides");
+const heroList = S.photos.filter((p) => CFG.heroPhotos.includes(SETTINGS.file(p.src)));
+(heroList.length ? heroList : S.photos.slice(0, 1)).forEach((p, i) => { const im = new Image(); im.alt = ""; im.decoding = "async"; if (i) im.loading = "lazy"; im.src = p.src; im.style.objectPosition = im.style.transformOrigin = SETTINGS.focalFor(CFG, p.src); sl.appendChild(im); });
+let si = 0; const imgs = sl.children; imgs[0].classList.add("on");
+if (imgs.length > 1) setInterval(() => { imgs[si].classList.remove("on"); si = (si + 1) % imgs.length; imgs[si].classList.add("on"); }, 5000);
+
+// genre ticker (scroll-linked, opposite directions)
+const chip = (x) => `<span class="${CFG.genreStyle[x] === "solid" ? "solid" : ""}">${FX.esc(x)}</span>`;
+$("tk1").innerHTML = S.genres.map(chip).join("").repeat(2); $("tk2").innerHTML = [...S.genres].reverse().map(chip).join("").repeat(2);
+
+// timeline
+$("tl").insertAdjacentHTML("beforeend", S.timeline.map((t) => `<div class="tl-item" data-reveal><div class="y">${t.year}</div><h3>${t.place}</h3><p>${t.text}</p></div>`).join(""));
+
+// venues
+const cur = CFG.currentResidency;
+const nowCard = cur.show && cur.name ? `<div class="res-card res-now" data-reveal><div><span class="tag"><i></i>CURRENT RESIDENCY</span><h3>${FX.esc(cur.name)}</h3><div class="loc">${FX.esc(cur.location)}${cur.note ? " · " + FX.esc(cur.note) : ""}</div></div>${FX.strobeRing({ count: 36, inner: .7, gap: .08, dot: .02 })}</div>` : "";
+$("res").innerHTML = nowCard + S.residencies.map(([n, l]) => `<div class="res-card" data-reveal><span class="tag">PAST RESIDENCY</span><h3>${n}</h3><div class="loc">${l}</div>${FX.strobeRing({ count: 36, inner: .7, gap: .08, dot: .02 })}</div>`).join("");
+$("venueList").innerHTML = FX.tpl.list(S.venues);
+$("eventList").innerHTML = FX.tpl.list(S.specialEvents);
+
+// 3D photo ring
+const N = S.photos.length, cyl = $("cyl");
+cyl.innerHTML = S.photos.map((p) => `<figure><img src="${p.src}" style="object-position:${SETTINGS.focalFor(CFG, p.src)}" alt="DJ U-Sho at ${p.title}, ${p.where}" loading="lazy" decoding="async"><figcaption><b>${p.title}</b>${p.where}</figcaption></figure>`).join("");
+let rot = 0, drag = 0, R = 0;
+const paint = () => cyl.style.transform = `translateZ(${-R}px) rotateY(${rot + drag}deg)`;
+function layout() {
+  const w = Math.min(380, innerWidth * .62); cyl.style.setProperty("--w", w + "px");
+  R = Math.round((w + 24) / 2 / Math.tan(Math.PI / N));
+  cyl.querySelectorAll("figure").forEach((f, i) => f.style.transform = `rotateY(${i * 360 / N}deg) translateZ(${R}px)`);
+  paint();
+}
+layout(); addEventListener("resize", layout);
+let sx = null, base = 0; const stage = $("stage");
+stage.addEventListener("pointerdown", (e) => { sx = e.clientX; base = drag; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointermove", (e) => { if (sx === null) return; drag = base + (e.clientX - sx) * .35; paint(); });
+stage.addEventListener("pointerup", () => sx = null);
+stage.addEventListener("pointercancel", () => sx = null);
+
+// Hero layout: platter sits just under the name and fits inside the hero;
+// the copy (pronunciation, tagline, button) is centered in the platter's empty middle when it fits there.
+const platEl = $("platter"), heroEl = document.querySelector(".hero"), wordEl = $("heroLogo").querySelector(".logo-word"), copyEl = document.querySelector(".hero-copy");
+function fitPlatter() {
+  platEl.style.width = ""; platEl.style.top = ""; copyEl.style.top = ""; copyEl.style.bottom = ""; copyEl.classList.remove("in-ring");
+  const hero = heroEl.getBoundingClientRect(), word = wordEl.getBoundingClientRect();
+  const floor = hero.bottom - 28, ceil = word.bottom + 14;
+  let r = platEl.getBoundingClientRect();
+  const anchor = () => { r = platEl.getBoundingClientRect(); platEl.style.top = platEl.offsetTop + (ceil - r.top) + "px"; r = platEl.getBoundingClientRect(); };
+  anchor();                                                   // far edge just under the name
+  for (let k = 0; k < 4 && r.bottom > floor + 1; k++) {       // shrink until the near edge clears the bottom
+    platEl.style.width = platEl.offsetWidth * Math.max(.3, (floor - ceil) / r.height) + "px"; anchor();
+  }
+  // empty middle = inside the innermost row of dots
+  const inner = platEl.querySelector(".row-0").getBoundingClientRect(), pad = 14;
+  const a = inner.width / 2 - pad, b = inner.height / 2 - pad;
+  copyEl.classList.add("in-ring");
+  const tag = copyEl.querySelector("p");
+  // every line (and the button) must sit inside the ring's ellipse — the copy is narrow at top/bottom, wide in the middle
+  const fits = () => {
+    const box = copyEl.getBoundingClientRect(), mx = box.left + box.width / 2, my = box.top + box.height / 2, rects = [];
+    const tw = document.createTreeWalker(copyEl, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); rects.push(...rg.getClientRects()); }
+    rects.push(copyEl.querySelector(".btn").getBoundingClientRect());
+    return rects.every((r) => [r.top, r.bottom].every((y) => {
+      const w = Math.max(mx - r.left, r.right - mx);
+      return (w / a) ** 2 + ((y - my) / b) ** 2 <= 1.05;
+    })) ? box.height : 0;
+  };
+  let ch = 0;
+  for (const mw of [Math.min(720, a * 1.4), 520, 440]) { tag.style.maxWidth = Math.round(mw) + "px"; if ((ch = fits())) break; }
+  if (ch) {
+    const cy = inner.top + inner.height / 2 - hero.top;
+    copyEl.style.top = cy - ch / 2 + "px"; copyEl.style.bottom = "auto";
+  } else { copyEl.classList.remove("in-ring"); tag.style.maxWidth = ""; }   // ring too small (phones): keep copy below
+}
+fitPlatter(); addEventListener("resize", fitPlatter); document.fonts && document.fonts.ready.then(fitPlatter);
+
+FX.reveal();
+
+// scroll-driven effects
+const nav = $("nav"), platter = $("platter").firstChild, ring = $("storyRing").firstChild, yr = $("yr"), fill = $("tlFill"), tl = $("tl");
+let last = 0, spin = 0;
+FX.onScroll((y) => {
+  nav.classList.toggle("solid", y > innerHeight * .6);
+  // platter speeds up as you scroll ("pitch up")
+  const v = Math.abs(y - last); last = y; spin += v * .15;
+  platter.style.transform = `rotate(${spin}deg)`;
+  // tickers
+  $("tk1").style.transform = `translateX(${-(y * .35) % ($("tk1").scrollWidth / 2)}px)`;
+  $("tk2").style.transform = `translateX(${((y * .35) % ($("tk2").scrollWidth / 2)) - $("tk2").scrollWidth / 2}px)`;
+  // story ring rotates with section progress + year counter
+  const sp = FX.progress($("story"));
+  ring.style.transform = `rotate(${sp * 540}deg)`;
+  updateYear();
+  // timeline fill
+  const r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / (r.height - 56)));
+  fill.style.height = p * 100 + "%";
+  tl.querySelectorAll(".tl-item").forEach((it) => it.classList.toggle("lit", it.getBoundingClientRect().top < innerHeight * .6));
+  rot = FX.progress($("photos")) * -300; paint();
+});
+
+// booking form → Formspree
+const form = document.querySelector(".book-form");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ok = form.querySelector(".ok"), err = form.querySelector(".err"), btn = form.querySelector("button");
+  ok.hidden = err.hidden = true; btn.disabled = true;
+  fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+    .then((r) => { if (r.ok) { ok.hidden = false; form.reset(); } else err.hidden = false; })
+    .catch(() => { err.hidden = false; })
+    .finally(() => { btn.disabled = false; });
+});
+});
+</script>
+
+</body>
+</html>

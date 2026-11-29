@@ -1,0 +1,13 @@
+name = "djusho"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "SETTINGS_KV"
+id = "b7fdc9cd55af482cab3cdc6880003501"
+
+# Admin login (Cloudflare Access app "DJ U-Sho site admin", protects /admin and /api/admin).
+# ADMIN_EMAILS is stored as a Pages secret (wrangler pages secret put ADMIN_EMAILS), not here.
+[vars]
+ACCESS_TEAM_DOMAIN = "https://soft-wind-5add.cloudflareaccess.com"
+ACCESS_AUD = "789c3e7f842c18a999274a5f9da672ba24d7cbc70869b38a8a4b9e796628f739"
