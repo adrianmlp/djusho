@@ -116,6 +116,18 @@ nav .btn{padding:11px 20px;font-size:11px;color:#fff}
 
 /* VENUES */
 .venues{padding:72px 0;background:radial-gradient(ellipse at top,#1a1230,transparent 60%)}
+.up{display:grid;gap:12px;margin-top:28px}
+.up-h{font:600 12px Orbitron;letter-spacing:.3em;text-transform:uppercase;color:var(--violet2)}
+.up-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:18px 24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#171127,#0b0912);transition:border-color .4s}
+.up-card:hover{border-color:#8b5cf666}
+.up-date{min-width:58px;text-align:center;padding-right:20px;border-right:1px solid var(--line)}
+.up-date span{display:block;font:600 10px Orbitron;letter-spacing:.24em;color:var(--violet2)}
+.up-date b{display:block;font:900 30px/1.1 Orbitron;color:#fff}
+.up-card h3{font-size:20px;font-weight:900;line-height:1.25}
+.up-card .loc{color:var(--mute);font-size:14px;margin-top:2px}
+.up-card a{font:600 11px Orbitron;letter-spacing:.16em;color:var(--violet2);text-decoration:none;white-space:nowrap}
+.up-card a:hover{color:#fff}
+@media(max-width:600px){.up-card{grid-template-columns:auto 1fr;gap:16px;padding:16px 18px}.up-card a{grid-column:2}}
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 48px}
 .res-card{position:relative;padding:34px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#171127,#0b0912);overflow:hidden;transition:transform .4s,border-color .4s}
 .res-card:hover{transform:translateY(-6px);border-color:#8b5cf666}
@@ -228,6 +240,7 @@ footer small{font:500 11px Orbitron;letter-spacing:.3em;color:var(--mute)}
   <div class="wrap">
 
     <h2 data-reveal>Residencies &amp; venues</h2>
+    <div class="up" id="up"></div>
     <div class="res" id="res"></div>
     <div class="cols">
       <div><h3 data-reveal>Notable venues</h3><div id="venueList"></div></div>
@@ -297,14 +310,14 @@ $("storyRing").insertAdjacentHTML("afterbegin", FX.strobeRing({ count: 60, inner
 
 // hero: crossfading backdrop of the photos picked in the admin panel, framed on each focal point
 const sl = $("slides");
-const heroList = S.photos.filter((p) => CFG.heroPhotos.includes(SETTINGS.file(p.src)));
-(heroList.length ? heroList : S.photos.slice(0, 1)).forEach((p, i) => { const im = new Image(); im.alt = ""; im.decoding = "async"; if (i) im.loading = "lazy"; im.src = p.src; im.style.objectPosition = im.style.transformOrigin = SETTINGS.focalFor(CFG, p.src); sl.appendChild(im); });
+const heroList = CFG.photos.filter((p) => CFG.heroPhotos.includes(SETTINGS.file(p.src)));
+(heroList.length ? heroList : CFG.photos.slice(0, 1)).forEach((p, i) => { const im = new Image(); im.alt = ""; im.decoding = "async"; if (i) im.loading = "lazy"; im.src = p.src; im.style.objectPosition = im.style.transformOrigin = SETTINGS.focalFor(CFG, p.src); sl.appendChild(im); });
 let si = 0; const imgs = sl.children; imgs[0].classList.add("on");
 if (imgs.length > 1) setInterval(() => { imgs[si].classList.remove("on"); si = (si + 1) % imgs.length; imgs[si].classList.add("on"); }, 5000);
 
 // genre ticker (scroll-linked, opposite directions)
-const chip = (x) => `<span class="${CFG.genreStyle[x] === "solid" ? "solid" : ""}">${FX.esc(x)}</span>`;
-$("tk1").innerHTML = S.genres.map(chip).join("").repeat(2); $("tk2").innerHTML = [...S.genres].reverse().map(chip).join("").repeat(2);
+const chip = (g) => `<span class="${g.solid ? "solid" : ""}">${FX.esc(g.name)}</span>`;
+$("tk1").innerHTML = CFG.genres.map(chip).join("").repeat(2); $("tk2").innerHTML = [...CFG.genres].reverse().map(chip).join("").repeat(2);
 
 // timeline
 $("tl").insertAdjacentHTML("beforeend", S.timeline.map((t) => `<div class="tl-item" data-reveal><div class="y">${t.year}</div><h3>${t.place}</h3><p>${t.text}</p></div>`).join(""));
@@ -312,13 +325,23 @@ $("tl").insertAdjacentHTML("beforeend", S.timeline.map((t) => `<div class="tl-it
 // venues
 const cur = CFG.currentResidency;
 const nowCard = cur.show && cur.name ? `<div class="res-card res-now" data-reveal><div><span class="tag"><i></i>CURRENT RESIDENCY</span><h3>${FX.esc(cur.name)}</h3><div class="loc">${FX.esc(cur.location)}${cur.note ? " · " + FX.esc(cur.note) : ""}</div></div>${FX.strobeRing({ count: 36, inner: .7, gap: .08, dot: .02 })}</div>` : "";
-$("res").innerHTML = nowCard + S.residencies.map(([n, l]) => `<div class="res-card" data-reveal><span class="tag">PAST RESIDENCY</span><h3>${n}</h3><div class="loc">${l}</div>${FX.strobeRing({ count: 36, inner: .7, gap: .08, dot: .02 })}</div>`).join("");
-$("venueList").innerHTML = FX.tpl.list(S.venues);
-$("eventList").innerHTML = FX.tpl.list(S.specialEvents);
+$("res").innerHTML = nowCard + CFG.residencies.map((r) => `<div class="res-card" data-reveal><span class="tag">PAST RESIDENCY</span><h3>${FX.esc(r.name)}</h3><div class="loc">${FX.esc(r.location)}</div>${FX.strobeRing({ count: 36, inner: .7, gap: .08, dot: .02 })}</div>`).join("");
+const rows = (l) => l.map((r) => [r.name, r.location]);
+$("venueList").innerHTML = FX.tpl.list(rows(CFG.venues));
+$("eventList").innerHTML = FX.tpl.list(rows(CFG.specialEvents));
+// upcoming events (past dates drop off automatically)
+const up = SETTINGS.upcoming(CFG), MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+if (up.length) $("up").innerHTML = `<h3 class="up-h" data-reveal>Upcoming</h3>` + up.map((e) => {
+  const [, m, d] = e.date.split("-");
+  const meta = [e.location, e.note].filter(Boolean).map(FX.esc).join(" · ");
+  return `<div class="up-card" data-reveal><div class="up-date"><span>${MON[m - 1]}</span><b>${+d}</b></div><div><h3>${FX.esc(e.name)}</h3>${meta ? `<div class="loc">${meta}</div>` : ""}</div>${e.link ? `<a href="${FX.esc(e.link)}" target="_blank" rel="noopener">DETAILS →</a>` : ""}</div>`;
+}).join("");
 
 // 3D photo ring
-const N = S.photos.length, cyl = $("cyl");
-cyl.innerHTML = S.photos.map((p) => `<figure><img src="${p.src}" style="object-position:${SETTINGS.focalFor(CFG, p.src)}" alt="DJ U-Sho at ${p.title}, ${p.where}" loading="lazy" decoding="async"><figcaption><b>${p.title}</b>${p.where}</figcaption></figure>`).join("");
+const ringPhotos = CFG.photos.filter((p) => p.ring), N = Math.max(ringPhotos.length, 3), cyl = $("cyl");
+if (!ringPhotos.length) { $("photos").hidden = true; document.querySelector('nav a[href="#photos"]')?.parentElement.remove(); }
+const cap = (p) => [p.title, p.where].filter(Boolean).map(FX.esc);
+cyl.innerHTML = ringPhotos.map((p) => `<figure><img src="${FX.esc(p.src)}" style="object-position:${SETTINGS.focalFor(CFG, p.src)}" alt="DJ U-Sho${p.title ? " at " + FX.esc(p.title) : ""}${p.where ? ", " + FX.esc(p.where) : ""}" loading="lazy" decoding="async">${cap(p).length ? `<figcaption><b>${cap(p)[0]}</b>${cap(p)[1] || ""}</figcaption>` : ""}</figure>`).join("");
 let rot = 0, drag = 0, R = 0;
 const paint = () => cyl.style.transform = `translateZ(${-R}px) rotateY(${rot + drag}deg)`;
 function layout() {
